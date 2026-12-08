@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#070a12">
+    <title>Neon Breach — Lab Escape</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Neon Breach home">
+          <span class="brand-mark">N<span>✳</span></span>
+          <span class="brand-copy">NEON<span>BREACH</span><small class="brand-credit">CHRISTIDIS &amp; KONSTANTINNIDIS</small></span>
+        </a>
+        <div class="top-status"><span class="live-dot"></span> CONTAINMENT FAILURE <span class="status-divider">/</span> SECTOR 07</div>
+        <div class="top-actions">
+          <button class="icon-button" id="sound-button" aria-label="Toggle sound" title="Toggle sound">♫ <span id="sound-label">SOUND ON</span></button>
+          <button class="icon-button" id="pause-button" aria-label="Pause game" title="Pause (P)">Ⅱ <span>PAUSE</span></button>
+        </div>
+      </header>
+
+      <section class="game-layout" aria-label="Neon Breach arcade game">
+        <aside class="side-panel">
+          <div class="panel-label"><span class="tiny-icon">⌁</span> RUN STATUS</div>
+          <div class="stat-block"><span class="stat-label">SCORE</span><strong id="score">000000</strong></div>
+          <div class="stat-block"><span class="stat-label">BEST RUN</span><strong class="best-score" id="best-score">000000</strong></div>
+          <div class="stat-block combo-block"><span class="stat-label">COMBO</span><strong><span id="combo">x1</span><small id="combo-hint">BUILD IT UP</small></strong></div>
+          <div class="side-rule"></div>
+          <div class="panel-label"><span class="tiny-icon">◈</span> OPERATOR</div>
+          <div class="operator-card">
+            <div class="operator-avatar"><span></span></div>
+            <div><b>ROOK</b><small>RUNNER // CLASS IV</small></div>
+          </div>
+          <div class="side-note">“The doors are sealed.<br>Make your own exit.”</div>
+          <div class="side-footer"><span>NEON BREACH</span><span>v.07.24</span></div>
+        </aside>
+
+        <div class="game-column">
+          <div class="game-frame">
+            <canvas id="game" aria-label="Game arena"></canvas>
+            <div class="scanlines" aria-hidden="true"></div>
+            <div class="arena-hud">
+              <div class="arena-chip"><span class="chip-dot"></span> LIVE FEED</div>
+              <div class="arena-meta">
+                <span class="timer-chip" id="timer">00:00</span>
+                <div class="wave-chip">WAVE <b id="wave">01</b></div>
+              </div>
+            </div>
+            <div class="health-hud">
+              <span>INTEGRITY</span>
+              <div class="health-pips" id="health-pips"><i></i><i></i><i></i></div>
+            </div>
+            <div class="boost-hud" id="boost-hud" hidden>
+              <span class="boost-label">2X SCORE</span>
+              <div class="boost-track"><i id="boost-bar"></i></div>
+              <b id="boost-time">5.0s</b>
+            </div>
+            <div class="overlay" id="overlay">
+              <div class="overlay-card">
+                <div class="eyebrow"><span>✳</span> NIGHT SHIFT // 03:17 AM</div>
+                <h1 id="overlay-title">AUEB<br><em>CONTAINMENT</em></h1>
+                <div class="overlay-credit" id="overlay-credit">CHRISTIDIS &amp; KONSTANTINNIDIS</div>
+                <p id="overlay-copy">The lab is overrun. Stay moving, collect energy cells, and make it out in one piece.</p>
+                <div class="menu-controls" id="menu-controls">
+                  <div class="customizer-group">
+                    <span class="customizer-label">BIKE + TRAIL COLOR</span>
+                    <div class="color-options" id="color-options" role="group" aria-label="Bike and trail color">
+                      <button class="color-option selected" type="button" data-color="blue" aria-label="Blue" aria-pressed="true" style="--swatch:#56a8ff"><span>BLUE</span></button>
+                      <button class="color-option" type="button" data-color="green" aria-label="Green" aria-pressed="false" style="--swatch:#65ff9a"><span>GREEN</span></button>
+                      <button class="color-option" type="button" data-color="yellow" aria-label="Yellow" aria-pressed="false" style="--swatch:#ffe05a"><span>YELLOW</span></button>
+                      <button class="color-option" type="button" data-color="pink" aria-label="Pink" aria-pressed="false" style="--swatch:#ff4d9d"><span>PINK</span></button>
+                      <button class="color-option" type="button" data-color="red" aria-label="Red" aria-pressed="false" style="--swatch:#ff5252"><span>RED</span></button>
+                    </div>
+                  </div>
+                  <div class="customizer-group">
+                    <span class="customizer-label">DIFFICULTY</span>
+                    <div class="difficulty-options" id="difficulty-options" role="group" aria-label="Difficulty">
+                      <button class="difficulty-option" type="button" data-difficulty="easy" aria-pressed="false">EASY</button>
+                      <button class="difficulty-option selected" type="button" data-difficulty="medium" aria-pressed="true">MEDIUM</button>
+                      <button class="difficulty-option" type="button" data-difficulty="hard" aria-pressed="false">HARD</button>
+                    </div>
+                  </div>
+                </div>
+                <button class="primary-button" id="primary-button"><span id="primary-label">START RUN</span><span>↗</span></button>
+                <button class="secondary-button" id="menu-button" type="button" hidden><span>↶</span> BACK TO MENU</button>
+                <div class="control-hint" id="control-hint"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> MOVE <span>·</span> <kbd>SPACE</kbd> DASH</div>
+              </div>
+            </div>
+            <div class="toast" id="toast" aria-live="polite"></div>
+          </div>
+          <div class="game-caption">
+            <span><b class="caption-live"></b> SYSTEM ONLINE <span class="caption-divider">/</span> SURVIVE THE BREACH</span>
+            <span>MOVE <kbd>WASD</kbd> <kbd>↑↓←→</kbd> <span class="caption-divider">·</span> DASH <kbd>SPACE</kbd> <kbd>SHIFT</kbd> <span class="caption-divider">·</span> PAUSE <kbd>P</kbd></span>
+          </div>
+        </div>
+      </section>
+      <footer class="page-footer"><span>AN UNAUTHORIZED EXIT IS STILL AN EXIT.</span><span>NO SIGNAL. NO BACKUP. KEEP RUNNING.</span></footer>
+    </main>
+    <script src="game.js"></script>
+  </body>
+</html>
